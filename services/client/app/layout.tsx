@@ -32,7 +32,7 @@ const Footer: FC = async () => {
         in 🇨🇦 by{" "}
         <a
           className="underline text-blue-800 dark:text-emerald-400"
-          href="https://nicholasgarcia.com"
+          href="https://nktg.me"
         >
           Nick Garcia
         </a>
