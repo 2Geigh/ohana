@@ -1,4 +1,4 @@
-FROM paradedb/paradedb:latest-pg18
+FROM docker.io/paradedb/paradedb:latest-pg18
 
 COPY ./scripts/ /usr/local/bin/monitor/
 RUN chmod +x /usr/local/bin/monitor/*
