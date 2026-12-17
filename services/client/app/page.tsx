@@ -13,6 +13,15 @@ const Hero: FC = async () => {
   const [{ numberOfSites }] =
     await sql`SELECT count(*) AS "numberOfSites" FROM sites;`;
 
+  const headlineVerbs = [
+    "Browse",
+    "Enter",
+    "Re-discover",
+    "Search",
+    "Surf",
+    "Uncovering",
+  ];
+
   const numberOfSitesRounded = Math.floor(numberOfSites / 1000) * 1000;
 
   return (
@@ -25,7 +34,12 @@ const Hero: FC = async () => {
           Ohana
         </h1>
         <h2 className="font-sans text-lg leading-tight dark:text-gray-200 dark:font-light">
-          Discover +{numberOfSitesRounded.toLocaleString()} indie websites
+          {
+            headlineVerbs[
+              Math.floor(Math.random() * (headlineVerbs.length - 1))
+            ]
+          }{" "}
+          the <em className="underline">living</em> web
           <noscript> (without Javascript)</noscript>.
         </h2>
       </header>
