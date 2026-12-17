@@ -50,12 +50,13 @@ const Hero: FC = async () => {
         className=" flex flex-row justify-stretch dark:border-gray-400 p-1.5 box-border "
       >
         <input
-          type="text"
-          name="query"
-          id="query"
-          required
-          maxLength={CONSTANTS.SEARCH.MAX_LENGTH}
+          autoFocus
           className="border border-black dark:border-gray-400 rounded px-1 "
+          id="query"
+          maxLength={CONSTANTS.SEARCH.MAX_LENGTH}
+          name="query"
+          required
+          type="text"
         />
         <input
           type="submit"
@@ -96,6 +97,7 @@ const Catalogue = async () => {
         <a
           href={entry.link}
           target="_blank"
+          rel="noopener"
           className="w-full h-full flex flex-col justify-between items-stretch"
         >
           <span className="inline-flex overflow-ellipses text-ellipsis text-blue-800 dark:text-emerald-300 font-bold max-w-full">
