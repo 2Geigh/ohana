@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
 import "./globals.css";
+import sql from "@/lib/db/db";
+import type { Metadata } from "next";
+import { FC, ReactNode } from "react";
 import { connection } from "next/server";
-import { FC } from "react";
 
 // This lets NextJS know that this page shouldn't be expected to load instantaneously
 // This helps the page rendering be deterministic
@@ -14,11 +15,13 @@ export const metadata: Metadata = {
 
 const Footer: FC = async () => {
   await connection();
-
   const yearText =
     new Date().getFullYear() === 2026
       ? "2026"
       : `2026 - ${new Date().getFullYear()}`;
+
+  const [{ numberOfSites }] =
+    await sql`SELECT count(*) AS "numberOfSites" FROM sites;`;
 
   return (
     <div className="flex flex-col justify-between w-full items-stretch">
@@ -42,15 +45,14 @@ const Footer: FC = async () => {
   );
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
       className="h-full bg-white dark:bg-black flex flex-col justify-stretch text-black dark:text-white"
     >
-      <body className="flex flex-col min-h-screen ">
-        <div className="flex-1 ">{children}</div>
-        {/* {children} */}
+      <body className="flex flex-col min-h-screen">
+        <div className="flex-1">{children}</div>
         <Footer />
       </body>
     </html>

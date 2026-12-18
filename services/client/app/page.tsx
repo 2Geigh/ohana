@@ -1,4 +1,5 @@
 import sql from "@/lib/db/db";
+import { connection } from "next/server";
 import postgres from "postgres";
 import { FC, JSX } from "react";
 
@@ -10,9 +11,7 @@ export const CONSTANTS = {
 };
 
 const Hero: FC = async () => {
-  const [{ numberOfSites }] =
-    await sql`SELECT count(*) AS "numberOfSites" FROM sites;`;
-
+  await connection();
   const headlineVerbs = [
     "Browse",
     "Enter",
@@ -22,6 +21,8 @@ const Hero: FC = async () => {
     "Uncovering",
   ];
 
+  const [{ numberOfSites }] =
+    await sql`SELECT count(*) AS "numberOfSites" FROM sites;`;
   const numberOfSitesRounded = Math.floor(numberOfSites / 1000) * 1000;
 
   return (
@@ -57,6 +58,7 @@ const Hero: FC = async () => {
           name="query"
           required
           type="text"
+          placeholder={`Search +${numberOfSitesRounded} indie sites...`}
         />
         <input
           type="submit"
