@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"log"
-	"math"
 	"math/rand"
 	"net/http"
 	"runtime/debug"
@@ -167,7 +166,6 @@ type Crawler struct {
 
 	currentPage              models.Webpage
 	hasLinksRemainingToCrawl bool
-	degreeOfPoliteness       int
 	politenessInterval       time.Duration
 	recievedResponse         recievedResponse
 
@@ -180,7 +178,6 @@ func (c *Crawler) Crawl() {
 	// UNCOMMENT TO ENABLE DEBUGGING LOGGING
 	// c.useCheckpoints = true
 
-	c.degreeOfPoliteness = 0
 	c.politenessInterval = CRAWLER_STARTING_POLITENESS_INTERVAL
 	c.hasLinksRemainingToCrawl = true
 
@@ -245,14 +242,6 @@ func (c *Crawler) processLink(link models.Url) error {
 
 	c.currentPage.Url = link
 	c.setCheckpoint(fmt.Sprintf("set currentPage.Url = %s", link))
-
-	// e ** 3 is ~20
-	// 20 * 12 seconds is ~4 minutes
-	// If we're still getting status code 429 after 4 minutes it's not worth trying the domain
-	if c.degreeOfPoliteness > 5 {
-		return fmt.Errorf("this domain seems to be permablocking our requests")
-	}
-	c.setCheckpoint("check existing degree of politeness")
 
 	c.currentPage.IsDomainBlacklisted, err = c.currentPage.Url.GetDomain().GetFQDN().IsBlacklisted(
 		connection.DB, &database.DatabaseMu,
@@ -321,7 +310,6 @@ func (c *Crawler) processLink(link models.Url) error {
 	}
 
 	if c.recievedResponse.statusCode == 429 {
-		c.increasePoliteness()
 		c.waitPolitely()
 	} else if !c.recievedResponse.wasRequestSuccessful {
 		return fmt.Errorf("%s", c.recievedResponse.statusMessage)
@@ -663,19 +651,9 @@ func (c *Crawler) runtimeStats() string {
 }
 
 func (c *Crawler) waitPolitely() {
-	c.setCheckpoint(fmt.Sprintf("Waiting politely (degree = %d)...", c.degreeOfPoliteness))
-
 	time.Sleep(c.politenessInterval)
 
-	c.politenessInterval = time.Duration(
-		float64(CRAWLER_STARTING_POLITENESS_INTERVAL) * math.Exp(float64(c.degreeOfPoliteness)),
-	)
-
-	c.setCheckpoint(fmt.Sprintf("Waited politely (NEW degree = %d)...", c.degreeOfPoliteness))
-}
-
-func (c *Crawler) increasePoliteness() {
-	c.degreeOfPoliteness += 1
+	c.setCheckpoint(fmt.Sprintf("Waited politely." ))
 }
 
 type recievedResponse struct {
