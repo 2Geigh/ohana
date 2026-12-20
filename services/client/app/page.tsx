@@ -6,24 +6,18 @@ import { FC, JSX } from "react";
 export const CONSTANTS = {
   SEARCH: {
     MAX_LENGTH: 255,
-    SEARCH_BUTTON_LABEL: "Go",
+    SEARCH_BUTTON_LABEL: "Go!",
   },
 };
 
 const Hero: FC = async () => {
   await connection();
-  const headlineVerbs = [
-    "Browse",
-    "Enter",
-    "Re-discover",
-    "Search",
-    "Surf",
-    "Uncovering",
-  ];
+  const headlineVerbs = ["Browse", "Re-discover", "Surf"];
 
   const [{ numberOfSites }] =
     await sql`SELECT count(*) AS "numberOfSites" FROM sites;`;
-  const numberOfSitesRounded = Math.floor(numberOfSites / 1000) * 1000;
+  // const [{ numberOfPages }] =
+  //   await sql`SELECT count(*) AS "numberOfSites" FROM pages;`;
 
   return (
     <section
@@ -37,7 +31,7 @@ const Hero: FC = async () => {
         <h2 className="font-sans text-lg leading-tight dark:text-gray-200 dark:font-light">
           {
             headlineVerbs[
-              Math.floor(Math.random() * (headlineVerbs.length - 1))
+              Math.round(Math.random() * (headlineVerbs.length - 1))
             ]
           }{" "}
           the <em className="underline">living</em> web
@@ -58,7 +52,7 @@ const Hero: FC = async () => {
           name="query"
           required
           type="text"
-          placeholder={`Search +${numberOfSitesRounded} indie sites...`}
+          placeholder={`Search ${numberOfSites} indie websites...`}
         />
         <input
           type="submit"
@@ -135,7 +129,7 @@ const Catalogue = async () => {
       className="flex flex-row justify-center flex-wrap items-stretch w-full "
     >
       <Section
-        title="Recently Added"
+        title="Recently Discovered"
         query={sql`SELECT title, description, link, date_discovered
                         FROM pages
                         WHERE
