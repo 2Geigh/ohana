@@ -22,18 +22,24 @@ language.
   - [x] Non-pornographic domain blocklist
   - [x] Upper bounds on site quantity based on arbitrary target
   - [x] Embedded SQLite queue for BFS
-  - [x] Give embedded SQLite queue a Docker volume for data persistence across restarts
-  - [x] Move domain-based crawler-specific enqueing from RAM to SQLite (perhaps add a column to the queue with the crawler ID the domain belongs to for tracking purposes?) 
+  - [x] Give embedded SQLite queue a Docker volume for data persistence across
+        restarts
+  - [x] Move domain-based crawler-specific enqueing from RAM to SQLite (perhaps
+        add a column to the queue with the crawler ID the domain belongs to for
+        tracking purposes?)
 - [x] Implement lexical search via pg_textsearch
-- [x] Implement a minimal client-facing Spring Boot service to query the database and display search results
+- [x] Implement a minimal client-facing Spring Boot service to query the
+      database and display search results
 
 ### v 2.0
 
 - [ ] Basic ranking engine functionality
 - [ ] Crawler upgrades
   - [x] Pornographic domain blocklist
-  - [ ] Source domain blacklist from [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)
+  - [ ] Source domain blacklist from
+        [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)
   - [ ] Upper bounds on site quantity based on "indie-ness" ranking
+  - [ ] Exponentially ease-off domains returning `429` status code responses
 - [ ] Client
   - [ ] Divide search results into multiple pages like Google
   - [x] Add CSS styling
